@@ -1,0 +1,269 @@
+/* ===== Root Variables ===== */
+:root {
+  --primary-color: #0f1724;   /* very dark navy / primary text */
+  --accent-color: #2563eb;    /* royal blue accent */
+  --background: #f5f7fa;      /* Soft gray background */
+  --card-bg: #ffffff;
+  --text-color: #0f1724;      /* consistent main text */
+  --muted-text: #475569;      /* medium-muted for paragraphs */
+  --border-color: #d6d9de;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* ===== Global Reset ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--background);
+  font-family: 'Inter', 'Poppins', 'Segoe UI', Tahoma, sans-serif;
+  color: var(--text-color);
+  line-height: 1.7;
+}
+
+/* ===== Container ===== */
+.cv-container {
+  max-width: 950px;
+  margin: 60px auto;
+  background: var(--card-bg);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  animation: fadeIn 0.6s ease;
+}
+
+/* ===== Header ===== */
+.cv-header {
+  background: linear-gradient(135deg, #0f1724, #172034); /* keep header dark */
+  color: #fff;
+  text-align: center;
+  padding: 40px 20px 50px 20px;
+  position: relative;
+}
+
+.cv-header::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 80px;
+  height: 4px;
+  background: var(--accent-color);
+  transform: translateX(-50%);
+  border-radius: 2px;
+}
+
+.name {
+  font-size: 2.8rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-bottom: 10px;
+  color: #ffffff; /* ensure name stays white in header */
+}
+
+/* CONTACT INFO: readable on dark header AND on light page */
+.contact-info {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.95rem;
+  color: rgba(255,255,255,0.85); /* header: light text */
+}
+
+/* If contact-info is outside header (light background), override to dark */
+.cv-container:not(.with-dark-header) .contact-info,
+.cv-content .contact-info {
+  color: var(--muted-text);
+}
+
+.contact-item strong {
+  color: rgba(255,255,255,0.95); /* header */
+}
+
+/* Make sure strong is readable when not in header */
+.cv-container:not(.with-dark-header) .contact-item strong,
+.cv-content .contact-item strong {
+  color: var(--primary-color);
+}
+
+.contact-item a {
+  color: var(--accent-color);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.separator {
+  color: rgba(255,255,255,0.45);
+}
+
+/* ===== Main Content ===== */
+.cv-content {
+  padding: 40px 60px;
+  position: relative;
+}
+
+/* vertical accent line */
+.cv-content::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 30px;
+  width: 3px;
+  height: 100%;
+  background: linear-gradient(to bottom, var(--accent-color), transparent);
+  opacity: 0.12;
+}
+
+/* ===== Section Styling ===== */
+.cv-content section {
+  background: var(--card-bg);
+  padding: 30px 40px;
+  margin-bottom: 40px;
+  border-radius: 10px;
+  border-left: 5px solid var(--accent-color);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  color: var(--text-color); /* force consistent text color in sections */
+}
+
+.cv-content section:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+.section-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  margin-bottom: 15px;
+  text-transform: uppercase;
+  position: relative;
+}
+
+.section-title::before {
+  content: "▌";
+  color: var(--accent-color);
+  margin-right: 10px;
+}
+
+/* ===== Profile Section ===== */
+.profile-text {
+  color: var(--muted-text); /* consistent paragraph color */
+  font-size: 1rem;
+  text-align: justify;
+  line-height: 1.9;
+}
+
+/* ===== Skills Grid ===== */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 25px;
+  margin-top: 20px;
+}
+
+.skills-list {
+  list-style: none;
+}
+
+.skills-list li {
+  padding-left: 25px;
+  position: relative;
+  margin-bottom: 12px;
+  color: var(--text-color);
+  font-size: 0.96rem;
+}
+
+.skills-list li::before {
+  content: "▸";
+  position: absolute;
+  left: 0;
+  color: var(--accent-color);
+  font-weight: 600;
+}
+
+/* ===== Technical Skills ===== */
+.tech-categories {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 15px;
+}
+
+.tech-category {
+  background-color: #f8fafc;
+  padding: 18px 25px;
+  border-radius: 8px;
+  border-left: 4px solid var(--accent-color);
+  transition: all 0.3s ease;
+}
+
+.tech-category:hover {
+  background-color: #eef4ff;
+}
+
+.category-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--primary-color);
+  margin-bottom: 5px;
+}
+
+.tech-items {
+  font-size: 0.95rem;
+  color: var(--muted-text);
+}
+
+/* ===== Responsiveness ===== */
+@media (max-width: 768px) {
+  .cv-content {
+    padding: 30px 20px;
+  }
+
+  .cv-content::before {
+    left: 10px;
+  }
+
+  .cv-content section {
+    padding: 25px 20px;
+  }
+
+  .name {
+    font-size: 2.2rem;
+  }
+
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .cv-container {
+    margin: 20px;
+  }
+
+  .name {
+    font-size: 1.8rem;
+  }
+
+  .section-title {
+    font-size: 1.1rem;
+  }
+}
+
+/* ===== Subtle Animation ===== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
